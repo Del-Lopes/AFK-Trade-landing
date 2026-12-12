@@ -110,6 +110,14 @@ const FEATURES = [
   },
 ] as const;
 
+const IMG = (name: string) => `/images/fate-changer/${name}.webp`;
+
+/** Ilustração extra exibida abaixo do texto de cada bloco de recurso. */
+const FEATURE_IMAGES: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  leitura: { src: IMG('fvg-square'), alt: 'Fair Value Gaps marcados automaticamente pelo Fate Changer no gráfico', width: 1254, height: 1254 },
+  auto: { src: IMG('autotrading-wide'), alt: 'AutoTrading do Fate Changer com sinais de compra e venda no gráfico', width: 1600, height: 900 },
+};
+
 const INDICATORS = [
   'Auto Smart Money Concepts',
   'Auto FVG',
@@ -205,6 +213,18 @@ const ReelVideo = ({ name, className }: { name: string; className?: string }) =>
       />
     </div>
   </div>
+);
+
+const Illustration = ({ src, alt, width, height, className }: { src: string; alt: string; width: number; height: number; className?: string }) => (
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading="lazy"
+    decoding="async"
+    className={cn('h-auto w-full rounded-2xl border border-white/10 shadow-[0_30px_80px_-40px_rgba(34,197,94,0.35)]', className)}
+  />
 );
 
 const RiskNote = ({ children, className }: { children: React.ReactNode; className?: string }) => (
@@ -475,6 +495,26 @@ export const FateChangerPage = () => {
           </div>
         </Section>
 
+        {/* 3b. Faixa visual: o que aparece no gráfico */}
+        <Section divider className="py-16 sm:py-20" id="no-grafico">
+          <SectionHeader
+            eyebrow="No seu gráfico"
+            title={<>Estrutura e fluxo <span className="text-gradient-brand">aparecem sozinhos</span></>}
+            description="BOS, CHoCH, order blocks, FVG e perfil de volume desenhados em tempo real, sem você marcar nada."
+          />
+          <Reveal className="mx-auto max-w-5xl">
+            <Illustration
+              src={IMG('smc-orderflow-wide')}
+              alt="Fate Changer identificando BOS, CHoCH, order block, FVG e fluxo de ordens no gráfico"
+              width={1600}
+              height={901}
+            />
+            <p className="mt-4 text-center text-xs leading-relaxed text-brand-subtle">
+              Ilustração. Sem volume real (forex e CFD), os indicadores de fluxo usam tick volume e o delta é estimado.
+            </p>
+          </Reveal>
+        </Section>
+
         {/* 4. Recursos */}
         <Section divider id="recursos">
           <SectionHeader
@@ -507,6 +547,12 @@ export const FateChangerPage = () => {
                       ))}
                     </ul>
                     {'warn' in f && f.warn && <RiskNote>{f.warn}</RiskNote>}
+                    {FEATURE_IMAGES[f.id] && (
+                      <Illustration
+                        {...FEATURE_IMAGES[f.id]}
+                        className={FEATURE_IMAGES[f.id].width === FEATURE_IMAGES[f.id].height ? 'max-w-sm' : undefined}
+                      />
+                    )}
                   </Reveal>
                   {f.video && (
                     <Reveal delay={120} className={cn(reversed && 'lg:order-1')}>
@@ -598,19 +644,31 @@ export const FateChangerPage = () => {
 
         {/* 10. CTA final e aviso de risco */}
         <Section divider id="final">
-          <div className="mx-auto max-w-3xl space-y-8 text-center">
-            <Reveal>
-              <h2 className="text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
-                Execute com <span className="text-gradient-brand">menos clique</span> e mais regra
-              </h2>
+          <div className="mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-[0.8fr_1.2fr]">
+            <Reveal className="mx-auto w-full max-w-[280px]">
+              <Illustration
+                src={IMG('smc-orderflow-story')}
+                alt="Fate Changer: Smart Money e Order Flow automáticos no MetaTrader 5"
+                width={900}
+                height={1600}
+              />
             </Reveal>
-            <Reveal delay={100}>
-              <a href="#planos" onClick={goToPlans}>
-                <Button size="lg">
-                  Escolher meu plano <ArrowRight size={18} />
-                </Button>
-              </a>
-            </Reveal>
+            <div className="space-y-8 text-center md:text-left">
+              <Reveal>
+                <h2 className="text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
+                  Execute com <span className="text-gradient-brand">menos clique</span> e mais regra
+                </h2>
+              </Reveal>
+              <Reveal delay={100}>
+                <a href="#planos" onClick={goToPlans}>
+                  <Button size="lg">
+                    Escolher meu plano <ArrowRight size={18} />
+                  </Button>
+                </a>
+              </Reveal>
+            </div>
+          </div>
+          <div className="mx-auto mt-12 max-w-3xl">
             <RiskNote className="text-left">
               Aviso de risco: operar no mercado financeiro, inclusive com robôs e indicadores, envolve risco de perda parcial ou total do capital. Resultados passados não garantem resultados futuros. O Fate Changer é uma ferramenta de execução e análise, não é recomendação de investimento e não promete lucro. A Trader AFK não custodia recursos: o dinheiro fica na corretora escolhida por você. Conteúdo educacional.
             </RiskNote>

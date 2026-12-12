@@ -14,7 +14,7 @@ export const Backdrop = ({ variant = 'glow', className }: BackdropProps) => (
   // Ocupa a largura toda da viewport (a Section corta o excesso), para os brilhos não formarem bordas no container.
   <div
     aria-hidden
-    className={cn('pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2', className)}
+    className={cn('pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2', className)}
   >
     {variant === 'grid' && <div className="absolute inset-0 bg-grid-fade" />}
     {variant === 'lines' && (
