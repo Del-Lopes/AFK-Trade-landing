@@ -137,6 +137,7 @@ import { PartnersPage } from '@/pages/PartnersPage';
 import { HantecPage } from '@/pages/HantecPage';
 import { VantagePage } from '@/pages/VantagePage';
 import { RoboForexPage } from '@/pages/RoboForexPage';
+import { FateChangerPage } from '@/pages/FateChangerPage';
 
 function App() {
   return (
@@ -151,6 +152,7 @@ function App() {
           <Route path="/hantec" element={<HantecPage />} />
           <Route path="/vantage" element={<VantagePage />} />
           <Route path="/roboforex" element={<RoboForexPage />} />
+          <Route path="/fate-changer" element={<FateChangerPage />} />
         </Routes>
       </BrowserRouter>
     </HelmetProvider>
